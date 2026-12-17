@@ -246,7 +246,38 @@
     @apply absolute left-0 bottom-0 w-0 h-0.5 bg-accent transition-all duration-300;
   }
 
-  .nav-link:hover::after {
+  .nav-link:hover::after,
+  .nav-link-active::after {
     @apply w-full;
+  }
+
+  .nav-link-active {
+    @apply text-accent;
+  }
+
+  /* Keep section headings clear of the fixed header when jumping to them */
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  /* Visible focus outline for keyboard users */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

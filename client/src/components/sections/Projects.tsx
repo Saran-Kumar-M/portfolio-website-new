@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Button } from "@/components/ui/button";
-import botImage from "@/assets/bot.png";
+import botImage from "@/assets/bot.webp";
 
 import {
   ChevronDown,
@@ -34,9 +34,9 @@ const projects = [
   {
     title: "MERN STACK - Ecommerce Shopping Website",
     description:
-      "A classification model to predict income levels based on various demographic and employment factors using decision trees and random forests.",
+      "A full-stack e-commerce store built on the MERN stack, with product browsing, a shopping cart, user accounts and a REST API powered by Express and MongoDB.",
     image: "MERN Ecommerce Shopping Website",
-    tags: ["MongoDb", "React", "Python", "Express", "Nodejs"],
+    tags: ["MongoDB", "React", "Express", "Node.js"],
     iconType: "code",
     githubLink: "https://github.com/Saran-Kumar-M/mern-stack-ecommerce",
     demoLink: "https://live-demo-link-3.com",
@@ -190,6 +190,7 @@ export default function Projects() {
                     <img
                       src={botImage}
                       alt="Mental Health Bot Screenshot"
+                      loading="lazy"
                       className="w-full h-full object-cover"
                     />
                   ) : (

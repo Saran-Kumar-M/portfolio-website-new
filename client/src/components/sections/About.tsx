@@ -5,7 +5,7 @@ import { CheckCircle2, ChevronDown } from "lucide-react";
 import TiltCard from "@/components/3d/TiltCard";
 import PageTransition from "@/components/layout/PageTransition";
 import Interactive3DModel from "@/components/3d/Interactive3DModel";
-import aboutPic from "@/assets/about-pic.png";
+import aboutPic from "@/assets/about-pic.webp";
 
 // Register the ScrollTrigger plugin
 if (typeof window !== "undefined") {
@@ -134,7 +134,8 @@ export default function About() {
               <div className="about-animate bg-card rounded-xl p-6 shadow-lg border border-border flex flex-col md:flex-row items-center gap-6">
                 <img
                   src={aboutPic}
-                  alt="Tony"
+                  alt="Tony Saran"
+                  loading="lazy"
                   className="w-48 h-60 rounded-xl object-cover border-1 border-primary shadow-lg transition-transform duration-500 hover:scale-105"
                 />
 

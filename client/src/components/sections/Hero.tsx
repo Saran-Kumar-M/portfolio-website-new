@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronDown, Download, Send, Linkedin, Github, Instagram } from "lucide-react";
 import { gsap } from "gsap";
 import PageTransition from "@/components/layout/PageTransition";
-import profilePic from "../../assets/profile-pic.png";
+import profilePic from "../../assets/profile-pic.webp";
 import resume from "../../assets/SaranResume.pdf";
   
   
