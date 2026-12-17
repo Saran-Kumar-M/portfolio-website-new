@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Route, Switch } from "wouter";
 import Portfolio from "@/pages/Portfolio";
 import NotFound from "@/pages/not-found";
-import ParticleBackground from "@/components/3d/ParticleBackground"; // import your particle bg
 
 function App() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -37,7 +36,7 @@ function App() {
   return (
     <>
       {/* Global particle background rendered here */}
-      <ParticleBackground />
+      
       <Switch>
         <Route path="/" component={Portfolio} />
         <Route component={NotFound} />

@@ -31,13 +31,13 @@
 }
 
 .dark {
-  --background: 240 10% 3.9%;
+  --background: 245 35% 7%;
   --foreground: 0 0% 98%;
   --muted: 240 3.7% 15.9%;
   --muted-foreground: 240 5% 64.9%;
   --popover: 240 10% 3.9%;
   --popover-foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
+  --card: 245 28% 11%;
   --card-foreground: 0 0% 98%;
   --border: 240 3.7% 15.9%;
   --input: 240 3.7% 15.9%;
@@ -71,7 +71,7 @@
        to ensure it stays within the body's bounds, perhaps by adjusting its 'bottom' value
        or using a fixed position and having a dedicated, higher z-indexed overlay container. */
     /* REMOVED: overflow: hidden; */
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Figtree', sans-serif;
     position: relative;
     isolation: isolate;
   }
@@ -244,3 +244,19 @@
   from { clip-path: circle(0 at var(--tx) var(--ty)); }
   to { clip-path: circle(var(--tr) at var(--tx) var(--ty)); }
 }
+
+h1, h2, h3, .logo { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.02em; }
+.name { background: linear-gradient(90deg, #8b5cf6, #ec4899, #fb923c, #8b5cf6); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 8s linear infinite; }
+@keyframes shine { to { background-position: -300% 0; } }
+.rise { animation: rise 0.5s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.ring-photo { position: relative; padding: 6px; }
+.ring-photo::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(#8b5cf6, #ec4899, #fb923c, #8b5cf6); animation: spin 8s linear infinite; }
+.marquee-track { animation: marquee 30s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.spotlight { position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(420px at var(--mx, 50%) var(--my, 30%), hsl(263 90% 60% / 0.16), transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .name, .rise, .ring-photo::before, .marquee-track { animation: none; } }

@@ -42,7 +42,7 @@ export default function Header() {
     >
       {/* Desktop Navigation */}
       <nav className="hidden md:flex justify-between items-center max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-2xl md:text-3xl font-semibold">Tony Saran</div>
+        <button className="logo name text-3xl font-extrabold" onClick={() => scrollTo({ top: 0, behavior: "smooth" })}>Tony Saran</button>
         <div className="flex items-center gap-8">
           <ul className="flex gap-8 text-lg">
             <li>
@@ -86,7 +86,7 @@ export default function Header() {
       
       {/* Mobile Navigation */}
       <nav className="flex md:hidden justify-between items-center px-4">
-        <div className="text-2xl font-semibold">Tony Saran</div>
+        <button className="logo name text-3xl font-extrabold" onClick={() => scrollTo({ top: 0, behavior: "smooth" })}>Tony Saran</button>
         <div className="flex items-center gap-4">
           <Button 
             variant="ghost" 
