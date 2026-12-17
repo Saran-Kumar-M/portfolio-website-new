@@ -28,18 +28,18 @@ const projects = [
     image: "aircraft-marshalling",
     tags: ["Computer Vision", "Python", "TensorFlow", "YOLO"],
     iconType: "ai",
-    githubLink: "https://github.com/your-github-link-1",
-    demoLink: "https://live-demo-link-1.com",
+    githubLink: "",
+    demoLink: "",
   },
   {
     title: "MERN STACK - Ecommerce Shopping Website",
     description:
-      "A classification model to predict income levels based on various demographic and employment factors using decision trees and random forests.",
+      "An online store built on the MERN stack.",
     image: "MERN Ecommerce Shopping Website",
-    tags: ["MongoDb", "React", "Python", "Express", "Nodejs"],
+    tags: ["MongoDB", "React", "Express", "Nodejs"],
     iconType: "code",
-    githubLink: "https://github.com/Saran-Kumar-M/mern-stack-ecommerce",
-    demoLink: "https://live-demo-link-3.com",
+    githubLink: "https://github.com/Saran-Kumar-M/Mern-Stack-Ecommerce-Store",
+    demoLink: "https://tonys-mern-stack-ecommerce.onrender.com/",
   },
   {
     title: "Mental Health Chatbot",
@@ -50,7 +50,7 @@ const projects = [
     iconType: "ai",
     githubLink:
       "https://github.com/Saran-Kumar-M/Generative-AI-Mental-health-bot-NEURA",
-    demoLink: "https://live-demo-link-chatbot.com", // replace with actual if needed
+    demoLink: "",
   },
 ];
 
@@ -217,6 +217,7 @@ export default function Projects() {
                   </div>
 
                   <div className="flex gap-3 mt-auto">
+                    {project.githubLink && (
                     <Button
                       variant="outline"
                       className="flex-1 group"
@@ -225,6 +226,8 @@ export default function Projects() {
                       <Github className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform" />{" "}
                       Github
                     </Button>
+                    )}
+                    {project.demoLink && (
                     <Button
                       variant="default"
                       className="flex-1 group"
@@ -233,6 +236,7 @@ export default function Projects() {
                       <ExternalLink className="mr-2 h-4 w-4 group-hover:scale-110 transition-transform" />{" "}
                       Live Demo
                     </Button>
+                    )}
                   </div>
                 </div>
               </div>

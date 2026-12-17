@@ -29,7 +29,6 @@ import {
 
 import { useToast } from "@/hooks/use-toast";
 import TiltCard from "@/components/3d/TiltCard";
-import PageTransition from "@/components/layout/PageTransition";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -66,9 +65,12 @@ export default function Contact() {
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
     try {
-      console.log("Form data:", data);
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ "form-name": "contact", ...data }).toString(),
+      });
+      if (!res.ok) throw new Error(`Form failed: ${res.status}`);
       toast({
         title: "Message sent!",
         description: "Thanks for reaching out. I'll get back to you soon.",
@@ -126,7 +128,7 @@ export default function Contact() {
   }, []);
 
   return (
-    <PageTransition id="contact">
+    <>
       <section
         id="contact"
         ref={sectionRef}
@@ -159,7 +161,7 @@ export default function Contact() {
             </a>
 
             <a
-              href="mailto:tonysaran80@email.com"
+              href="mailto:tonysaran80@gmail.com"
               className="flex flex-col items-center gap-3 text-foreground cursor-pointer group
                 rounded-xl p-6 bg-background/50 hover:bg-background/80 transition-all duration-300
                 shadow-md sm:shadow-none sm:p-4
@@ -171,7 +173,7 @@ export default function Contact() {
                 Email
               </span>
               <span className="text-base text-muted-foreground group-hover:text-foreground transition-colors sm:text-sm">
-                tonysaran80@email.com
+                tonysaran80@gmail.com
               </span>
             </a>
 
@@ -322,6 +324,6 @@ export default function Contact() {
           </button>
         </div>
       </section>
-    </PageTransition>
+    </>
   );
 }

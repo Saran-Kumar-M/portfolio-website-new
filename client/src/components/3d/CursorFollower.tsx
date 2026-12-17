@@ -5,7 +5,7 @@ export default function CursorFollower() {
   const containerRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || !matchMedia("(pointer: fine)").matches) return;
     
     const colors = [
       "#ffb56b", "#fdaf69", "#f89d63", "#f59761", "#ef865e", "#ec805d",
@@ -33,6 +33,7 @@ export default function CursorFollower() {
     
     window.addEventListener("mousemove", updateCoords);
     
+    let animationId = 0;
     const animateCircles = () => {
       let x = coords.x;
       let y = coords.y;
@@ -53,10 +54,10 @@ export default function CursorFollower() {
         x += (nextCirclePos.x - x) * 0.3;
         y += (nextCirclePos.y - y) * 0.3;
       });
-      requestAnimationFrame(animateCircles);
+      animationId = requestAnimationFrame(animateCircles);
     };
     
-    const animationId = requestAnimationFrame(animateCircles);
+    animationId = requestAnimationFrame(animateCircles);
     
     return () => {
       window.removeEventListener("mousemove", updateCoords);
