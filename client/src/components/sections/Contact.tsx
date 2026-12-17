@@ -53,6 +53,15 @@ export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [botField, setBotField] = useState("");
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 600);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(formSchema),
@@ -66,9 +75,17 @@ export default function Contact() {
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
     try {
-      console.log("Form data:", data);
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const body = new URLSearchParams({
+        "form-name": "contact",
+        "bot-field": botField,
+        ...data,
+      }).toString();
+      const response = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+      });
+      if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
       toast({
         title: "Message sent!",
         description: "Thanks for reaching out. I'll get back to you soon.",
@@ -159,7 +176,7 @@ export default function Contact() {
             </a>
 
             <a
-              href="mailto:tonysaran80@email.com"
+              href="mailto:tonysaran80@gmail.com"
               className="flex flex-col items-center gap-3 text-foreground cursor-pointer group
                 rounded-xl p-6 bg-background/50 hover:bg-background/80 transition-all duration-300
                 shadow-md sm:shadow-none sm:p-4
@@ -171,7 +188,7 @@ export default function Contact() {
                 Email
               </span>
               <span className="text-base text-muted-foreground group-hover:text-foreground transition-colors sm:text-sm">
-                tonysaran80@email.com
+                tonysaran80@gmail.com
               </span>
             </a>
 
@@ -228,10 +245,27 @@ export default function Contact() {
 
               <Form {...form}>
                 <form
+                  name="contact"
+                  method="POST"
+                  data-netlify="true"
+                  netlify-honeypot="bot-field"
                   onSubmit={form.handleSubmit(onSubmit)}
                   className="space-y-6 relative z-10"
                   noValidate
                 >
+                  <input type="hidden" name="form-name" value="contact" />
+                  <p className="hidden" aria-hidden="true">
+                    <label>
+                      Don't fill this out:{" "}
+                      <input
+                        name="bot-field"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={botField}
+                        onChange={(e) => setBotField(e.target.value)}
+                      />
+                    </label>
+                  </p>
                   <FormField
                     control={form.control}
                     name="name"
@@ -244,6 +278,7 @@ export default function Contact() {
                           <FormControl>
                             <Input
                               placeholder="Enter your name"
+                              autoComplete="name"
                               className="w-full pl-12 pr-4 py-4 rounded-lg bg-muted focus:ring-2 focus:ring-primary transition-all duration-300 border border-muted"
                               {...field}
                             />
@@ -266,6 +301,7 @@ export default function Contact() {
                           <FormControl>
                             <Input
                               placeholder="Enter your email"
+                              autoComplete="email"
                               type="email"
                               className="w-full pl-12 pr-4 py-4 rounded-lg bg-muted focus:ring-2 focus:ring-accent transition-all duration-300 border border-muted"
                               {...field}
@@ -305,8 +341,8 @@ export default function Contact() {
                     disabled={isSubmitting}
                     className="w-full py-4 text-lg flex items-center justify-center gap-3 bg-primary hover:bg-primary-dark active:scale-95 transition-transform duration-300"
                   >
-                    Send Message
-                    <Send className="h-5 w-5" />
+                    {isSubmitting ? "Sending..." : "Send Message"}
+                    <Send className={`h-5 w-5 ${isSubmitting ? "animate-pulse" : ""}`} />
                   </Button>
                 </form>
               </Form>
@@ -316,7 +352,10 @@ export default function Contact() {
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Scroll to top"
-            className="fixed bottom-10 right-10 z-50 rounded-full bg-primary p-3 shadow-lg hover:bg-primary-dark active:scale-90 transition-transform duration-300"
+            tabIndex={showScrollTop ? 0 : -1}
+            className={`fixed bottom-6 right-6 md:bottom-10 md:right-10 z-50 rounded-full bg-primary p-3 shadow-lg hover:opacity-90 active:scale-90 transition-all duration-300 ${
+              showScrollTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+            }`}
           >
             <ChevronUp className="h-6 w-6 text-white" />
           </button>
